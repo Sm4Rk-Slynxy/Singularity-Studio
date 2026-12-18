@@ -1,6 +1,10 @@
-# Singularity Studio
+Singularity Studio
 
 A local workspace for planning and editing music videos. Arrange shots against a soundtrack, capture reference frames, review clips, and stitch the finished sequence. ComfyUI handles image and video generation. Optional workers handle speech, stems and Blender scenes.
+
+![Event Horizon in the Create editor, with four scenes aligned to a 48-second soundtrack](docs/screenshots/editor.png)
+
+[Run on Windows](#run-on-windows) | [First render](#first-render) | [Storyboard and keyframes](#storyboard-and-keyframes) | [Optional integrations](#optional-integrations)
 
 ## Run on Windows
 
@@ -26,6 +30,20 @@ The included Event Horizon demo uses four synthetic illustrations and a synthesi
 2. Choose an installed H3 checkpoint. Clean starts at 8 steps with no LoRAs selected. Four-step profiles need their own adapters. Test a short shot before committing to a full render.
 3. Import a soundtrack and references, review the storyboard and start rendering. Inspect each shot before stitching.
 4. Only submit material you have permission to use. See [Security and privacy](SECURITY.md) before configuring external services.
+
+## Storyboard and keyframes
+
+### Plan the shots
+
+Open **Storyboard** and choose **Use one line per shot** to turn the demo brief into four actions. Choose a camera move for each shot, then lock the actions you want to keep when the AI revises the plan.
+
+![Storyboard with four timed shots and locked camera moves from a tripod shot to a pullback](docs/screenshots/storyboard.png)
+
+### Guide the opening, cuts and ending
+
+In **Director**, choose **Start & end frames** and select the opening and closing images. Move the playhead and choose **+ At playhead** to guide an intermediate shot. Here, the second image marks the first cut at 12.25 seconds.
+
+![Director mode with scenes one and four as the first and last frames and a keyframe at 12.25 seconds](docs/screenshots/keyframes.png)
 
 ## Optional integrations
 
