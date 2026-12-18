@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singularity Studio</title>
+  <meta name="theme-color" content="#040a10" />
+  <link rel="icon" type="image/svg+xml" href="/static/mark.svg?v=singularity2" />
+  <link rel="stylesheet" href="/static/styles.css?v=singularity2" />
+  <link rel="stylesheet" href="/static/editor.css?v=singularity2" />
+  <link rel="stylesheet" href="/static/voice.css?v=singularity2" />
+  <link rel="stylesheet" href="/static/images.css?v=singularity2" />
+  <script src="/static/director.js?v=h3cinema1" defer></script>
+  <script src="/static/cuts.js?v=singularity2" defer></script>
+  <script src="/static/editor.js?v=singularity2" defer></script>
+  <script src="/static/stills.js?v=h3cinema1" defer></script>
+  <script src="/static/finish.js" defer></script>
+  <script src="/static/separation.js" defer></script>
+  <script src="/static/voice.js?v=stems1" defer></script>
+  <script src="/static/mask.js" defer></script>
+  <script src="/static/images.js" defer></script>
+  <script src="/static/app.js?v=optin1" defer></script>
+</head>
+<body>
+  <!-- Sticky Pro Cinema Navigation -->
+  <header class="studio-nav">
+    <button class="brand-lockup" id="brandHomeBtn" type="button" title="Singularity Studio home">
+      <img width="36" height="36" src="/static/mark.svg?v=singularity2" alt="">
+      <span class="brand-title">Singularity <span>Studio</span></span>
+    </button>
+    <nav class="main-nav" aria-label="Studio Workspace">
+      <button class="main-tab-btn active" type="button" data-main-tab="tabCreate">
+        <i data-icon="clap"></i><span>Create</span>
+      </button>
+      <button class="main-tab-btn" type="button" data-main-tab="tabImages">
+        <i data-icon="layers"></i><span>Images</span>
+      </button>
+      <button class="main-tab-btn" type="button" data-main-tab="tabVoice">
+        <i data-icon="wave"></i><span>Voice</span>
+      </button>
+      <button class="main-tab-btn" type="button" data-main-tab="tabProduction">
+        <i data-icon="film"></i><span>Production</span>
+        <span class="nav-pill-count" id="navProdBadge" style="display:none;">0</span>
+      </button>
+      <button class="main-tab-btn" type="button" data-main-tab="tabGallery">
+        <i data-icon="image"></i><span>Gallery</span>
+        <span class="nav-pill-count" id="navGalleryCount">0</span>
+      </button>
+      <button class="main-tab-btn" type="button" data-main-tab="tabStudio3d">
+        <i data-icon="cube"></i><span>3D Studio</span>
+      </button>
+      <button class="main-tab-btn" type="button" data-main-tab="tabEngine">
+        <i data-icon="cpu"></i><span>AI Engine</span>
+      </button>
+    </nav>
+
+    <div class="nav-status">
+      <button class="status-pill job-live" id="activeJobPill" type="button" style="display:none;" title="Jump to active job in Production">
+        <span class="dot pulse" id="activeJobDot"></span>
+        <span id="activeJobPillText">Rendering...</span>
+      </button>
+      <button class="status-pill" id="blenderStatusPill" type="button" title="Open 3D Blender Studio">
+        <span class="dot" id="blenderDot"></span>
+        <span id="blenderText">Blender...</span>
+      </button>
+      <button class="status-pill" id="comfyStatusPill" type="button" title="Open AI Engine Settings">
+        <span class="dot" id="comfyDot"></span>
+        <span id="comfyText">ComfyUI...</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <!-- ==================== TAB 1: CREATE ==================== -->
+    <section id="tabCreate" class="main-panel active">
+      <div class="project-bar">
+        <div class="project-name">
+          <button class="tool" id="projects" title="Open saved project" data-icon="folder"></button>
+          <span class="divider"></span>
+          <button id="rename" title="Rename project"><span id="projectTitle">Event Horizon</span><i data-icon="pen"></i></button>
+          <span id="demoFlag">Demo</span>
+          <button class="tool" id="saveProject" title="Save project in this browser (Ctrl+S)" data-icon="save"></button>
+        </div>
+        <div class="project-actions">
+          <button id="newProject"><i data-icon="plus"></i>New project</button>
+          <button id="draftBtn" disabled title="Download a still-frame storyboard MP4 with your soundtrack"><i data-icon="download"></i><span>Export draft</span></button>
+          <button id="generateBtn" disabled><i data-icon="spark"></i><span>Generate video</span></button>
+        </div>
+      </div>
+      <div class="edit-grid">
+        <div class="cut">
+          <div id="monitor">
+            <img id="screen" alt="Storyboard preview" src="/static/horizon/01.jpg">
+            <button id="emptyScreen" hidden><i data-icon="image"></i>Drop scene images or click to browse</button>
+            <div class="screen-hud">
+              <span class="glass preview-label"><i></i>Storyboard preview</span>
+              <div class="glass"><span id="screenRatio">16:9</span><span class="divider"></span>24 FPS</div>
+            </div>
+            <div class="transport">
+              <div class="clock"><span id="elapsed">00:00</span><span>/</span><span id="runtime">00:48</span></div>
+              <div class="center-controls">
+                <button class="tool" id="prevShot" title="Previous clip (←)" data-icon="prev"></button>
+                <button id="play" title="Play or pause (Space)" data-icon="play"></button>
+                <button class="tool" id="nextShot" title="Next clip (→)" data-icon="next"></button>
+              </div>
+              <div class="end-controls">
+                <button class="tool" id="repeat" title="Loop playback" data-icon="repeat" aria-pressed="false"></button>
+                <button class="tool" id="volume" title="Mute or unmute (M)" data-icon="sound"></button>
+                <button class="tool" id="expand" title="Full screen (F)" data-icon="expand"></button>
+              </div>
+            </div>
+          </div>
+          <section class="timeline">
+            <div class="timeline-head">
+              <h2><i data-icon="timeline"></i>Timeline</h2>
+              <span id="clipCount"></span>
+              <button class="story-launch" id="openBoard" title="Write and lock the storyboard"><i data-icon="film"></i>Storyboard</button>
+              <button id="openDirector" title="Edit first and last frames, timed anchors and render range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 9-9 9-9-9zM12 8v8m-4-4h8"/></svg>Director</button>
+              <span class="spacer"></span>
+              <label class="clip-length" title="Target clip length. Cuts adjust to music and frame limits.">
+                <i data-icon="timer"></i><select id="pace" aria-label="Target clip length">
+                  <option value="5">5s clips</option><option value="6">6s clips</option><option value="8">8s clips</option><option value="10">10s clips</option><option value="12" selected>12s clips</option>
+                </select>
+              </label>
+              <span class="divider"></span>
+              <button class="tool" id="zoomOut" title="Zoom out" data-icon="minus"></button>
+              <input id="zoom" type="range" aria-label="Timeline zoom" min="1" max="6" step=".25" value="1">
+              <button class="tool" id="zoomIn" title="Zoom in" data-icon="plus"></button>
+            </div>
+            <div id="track-scroll">
+              <div id="tracks" tabindex="0" role="slider" aria-label="Playback position" aria-valuemin="0">
+                <div id="ticks"></div><div id="film"></div>
+                <canvas id="peaks"></canvas><div id="marks"></div><div id="needle"></div>
+              </div>
+            </div>
+            <div id="timelineMessage" hidden></div>
+          </section>
+        </div>
+        <aside id="inspector">
+          <div class="switches">
+            <button data-show="mediaPane" aria-pressed="true"><i data-icon="layers"></i>Media</button>
+            <button data-show="directionPane" aria-pressed="false"><i data-icon="pen"></i>Direction</button>
+            <button data-show="outputPane" aria-pressed="false"><i data-icon="sliders"></i>Output</button>
+          </div>
+          <div class="pane" id="directorPane" hidden>
+            <div class="directorTitle"><h2>Director mode</h2><button class="tool" id="closeDirector" title="Back to media" data-icon="x"></button></div>
+            <label class="field">Frame direction
+              <select id="anchorMode">
+                <option value="auto">Automatic scene cuts</option>
+                <option value="cuts">Timed scene cuts</option>
+                <option value="anchors">Start &amp; end frames</option>
+                <option value="sequence">Connect all scene images</option>
+                <option value="loop">Loop to first frame</option>
+              </select>
+            </label>
+            <div class="range-inputs" id="importEnds">
+              <button class="btn-sec" id="uploadOpening">+ First frame</button>
+              <button class="btn-sec" id="uploadEnding">+ Last frame</button>
+              <input type="file" id="chooseAnchor" accept="image/png,image/jpeg,image/webp">
+            </div>
+            <div id="framePanel" hidden>
+              <div id="bookends">
+                <div><b>First frame</b><button id="showFirst" title="Jump to start"><img id="firstThumb" alt="First frame"></button>
+                  <select id="firstFrame" aria-label="First frame"></select></div>
+                <div><b>Last frame</b><button id="showLast" title="Jump to end"><img id="lastThumb" alt="Last frame"></button>
+                  <select id="lastFrame" aria-label="Last frame"></select></div>
+              </div>
+              <small id="frameHelp"></small>
+              <div id="markerEditor">
+                <div class="row-label"><h2>Keyframes</h2><span id="pinTime"></span></div>
+                <div class="marker-add"><select id="pinImage" aria-label="Scene to anchor"></select><button class="text-action" id="addMarker">+ At playhead</button></div>
+                <div id="markerList"></div>
+              </div>
+              <label><input type="checkbox" id="pinFrames">Insert exact stills at the cuts</label>
+            </div>
+            <div class="scope">
+              <div class="row-label"><h2>Render range</h2><button class="text-action" id="clearRange">Full song</button></div>
+              <div class="range-inputs">
+                <label class="field">In · seconds<input type="number" id="rangeIn" min="0" step="0.001" value="0"></label>
+                <label class="field">Out · seconds<input type="number" id="rangeOut" min="0" step="0.001" placeholder="End"></label>
+                <button class="text-action" id="markIn">Set in here</button><button class="text-action" id="markOut">Set out here</button>
+              </div>
+              <button id="selectShot" class="btn-sec">Select current clip</button>
+              <button id="testShot"><i data-icon="film"></i>Render 5s from playhead</button>
+              <small>Test creates a separate H3 job at the current quality. It skips upscaling and Blender.</small>
+            </div>
+            <div class="range-inputs">
+              <label class="field">Scene transition<select id="transition"><option value="cut">Hard cut</option><option value="dissolve">Frame dissolve</option><option value="black">Dip to black</option><option value="white">Dip to white</option></select></label>
+              <label class="field">Duration<select id="transitionFrames"><option value="4">4 frames</option><option value="8" selected>8 frames</option><option value="12">12 frames</option><option value="18">18 frames</option></select></label>
+            </div>
+            <small>Transitions affect scene changes only. Continuous motion and pinned cuts stay intact.</small>
+            <label class="field">Camera movement
+              <select id="cameraPlan"><option value="auto">Automatic variety</option><option value="music">Follow musical energy</option><option value="still">Locked tripod</option><option value="push">Slow push in</option><option value="pull">Pull back</option><option value="orbit">Smooth orbit</option></select>
+            </label>
+            <label><input type="checkbox" id="snapBeat">Snap automatic cuts to nearby transients</label>
+            <label><input type="checkbox" id="fadeEnd" checked>Fade out when there is no end frame</label>
+          </div>
+
+          <div class="pane" id="mediaPane">
+            <section>
+              <div class="row-label"><h2>Audio track</h2><button class="text-action" id="replaceSong"><i data-icon="swap"></i>Replace</button></div>
+              <input type="file" id="audioInput" accept="audio/*">
+              <div id="audioDrop" class="import" role="button" tabindex="0">
+                <div id="audioEmpty"><i data-icon="music"></i>Drop or choose a track</div>
+                <div id="audioPreview" hidden>
+                  <i class="soundmark" data-icon="wave"></i>
+                  <div class="file-label"><strong id="audioName"></strong><span id="songInfo"></span></div>
+                  <button class="tool" id="clearAudioBtn" title="Remove track" data-icon="x"></button>
+                </div>
+              </div>
+              <audio id="audioPlayer" preload="auto" hidden></audio>
+              <button class="text-action" id="openSeparation" type="button">Separate voices from video or audio</button>
+            </section>
+            <section>
+              <div class="row-label"><h2>Scene images <span id="imageCount"></span></h2><button class="text-action" id="addScene"><i data-icon="plus"></i>Add images</button></div>
+              <input type="file" id="imgInput" accept="image/*" multiple>
+              <div id="thumbStrip"></div>
+              <div id="imgDrop" class="import" role="button" tabindex="0"><i data-icon="upload"></i>Drop or choose scene images</div>
+              <div id="dragHint"><i data-icon="grip"></i>Drag to reorder scenes</div>
+            </section>
+            <section>
+              <div class="row-label"><h2>Character references</h2><button class="text-action" id="openImages">Image Studio</button></div>
+              <input type="file" id="charRefInput" accept="image/*" multiple>
+              <div id="charRefDrop" class="import" role="button" tabindex="0"><i data-icon="person"></i>Add up to 4 reference photos</div>
+              <div id="charRefStrip" class="thumb-strip"></div>
+              <div id="referenceDirector" hidden>
+                <label class="map-switch"><input type="checkbox" id="useRefMap" checked> H3 Director <span>Reference roles</span></label>
+                <div id="roleControls">
+                  <small>Choose a clear face as the primary reference. Use alternate views for the same person.</small>
+                  <div id="pictureRoles"></div>
+                  <label class="field">Lead identity notes <small>Optional · replaces the automatic description</small>
+                    <textarea id="identityNotes" maxlength="300" rows="2" placeholder="Distinctive features that should stay the same"></textarea>
+                  </label>
+                  <small id="referenceStatus" role="status"></small>
+                </div>
+              </div>
+            </section>
+            <details id="sceneScan">
+              <summary><i data-icon="film"></i>Find scenes in a video<i data-icon="down"></i></summary>
+              <div class="scope">
+                <small>Find cuts locally and import a still from each scene. The original video stays on this PC.</small>
+                <label class="field">Cut sensitivity<input type="range" id="sensitivity" min="1" max="100" value="50"></label>
+                <input type="file" id="scanFile" accept="video/*" hidden>
+                <button class="btn-sec" id="scanVideo">Choose video and analyze</button>
+                <small id="scanStatus" role="status"></small>
+                <div id="scanFrames"></div>
+                <div id="scanActions" hidden>
+                  <label><input type="checkbox" id="fitCuts" checked>Fit cuts to the song</label>
+                  <button class="btn-sec" id="importCuts">Add selected scenes</button>
+                </div>
+              </div>
+            </details>
+            <details id="guides">
+              <summary><i data-icon="motion"></i>Motion &amp; depth guides<i data-icon="down"></i></summary>
+              <div class="motion-bar" id="motionRefBar">
+          <strong style="color:var(--cyan);">Motion reference</strong>
+          <span id="motionRefLabel" class="muted">None (AI camera moves — or create/attach a 3D Pre-Vis MP4 in 3D Studio)</span>
+          <input type="file" id="motionRefInput" accept="video/*" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sec" id="quickPrevisLinkBtn" type="button" style="padding:4px 10px;font-size:11px;">Build 3D Pre-Vis</button>
+            <button class="btn-sec" id="chooseMotionRefBtn" type="button" style="padding:4px 10px;font-size:11px;">Choose MP4</button>
+            <button class="btn-sec" id="clearMotionRefBtn" type="button" style="padding:4px 10px;font-size:11px;display:none;">Clear</button>
+          </div>
+        </div>
+
+        <div class="motion-bar" id="controlNetBar" style="margin-top:8px;">
+          <strong style="color:#89ede3;">ControlNet depth / normal</strong>
+          <span id="controlVideoLabel" class="muted">None (attach Z-Depth / Normal pass from 3D Pre-Vis when using a ControlNet patch)</span>
+          <input type="file" id="controlVideoInput" accept="video/*" />
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <select id="funControlPatch" style="max-width:210px;padding:4px 8px;font-size:11px;">
+              <option value="">ControlNet Patch: Off</option>
+            </select>
+            <input type="number" id="funControlStrength" value="0.75" min="0" max="2" step="0.05" style="width:64px;padding:4px 6px;font-size:11px;" title="FunControlNet Strength" />
+            <button class="btn-sec" id="refreshPatchesBtn" type="button" style="padding:4px 8px;font-size:11px;" title="Refresh ModelPatchLoader list from ComfyUI">&#8635;</button>
+            <button class="btn-sec" id="chooseControlVideoBtn" type="button" style="padding:4px 10px;font-size:11px;">Choose MP4</button>
+            <button class="btn-sec" id="clearControlVideoBtn" type="button" style="padding:4px 10px;font-size:11px;display:none;">Clear</button>
+          </div>
+        </div>
+
+            </details>
+            <button id="jumpTo3dStudioBtn"><i data-icon="cube"></i>Open 3D Studio<i data-icon="arrow"></i></button>
+          </div>
+          <div class="pane" id="directionPane" hidden>
+            <button class="btn-sec" id="writeBoard"><i data-icon="film"></i>Open AI storyboard</button>
+            <label class="adultDirection">
+              <input type="checkbox" id="nsfwMode" autocomplete="off">
+              <span>NSFW mode · 18+<small>For consenting adults. AI keeps the mature tone and fills blank shots. Actions lock during planning.</small></span>
+            </label>
+            <label class="field">Story direction<textarea id="storyPrompt" rows="6" placeholder="Describe the full arc or write one beat per line."></textarea></label>
+            <label class="field">Camera, style &amp; lighting<textarea id="vibePrompt" rows="4" placeholder="35 mm, close handheld shots, soft amber light…"></textarea></label>
+            <div class="styles" id="looks">
+              <button data-look="Anamorphic wide framing, 35 mm film grain, deep blacks and sculpted side lighting.">Cinema</button>
+              <button data-look="Neon reflections, saturated magenta and blue light, handheld tracking shots.">Neon</button>
+              <button data-look="Black and white, hard rim lighting, expressive shadows, slow dolly.">Noir</button>
+              <button data-look="Dreamlike soft focus, diffused daylight, pastel film stock and floating camera.">Dream</button>
+            </div>
+            <label class="field">Lyrics &amp; performance<textarea id="lyricsNotes" rows="5" placeholder="Add lyrics here or let Whisper transcribe the track."></textarea></label>
+            <div class="range-inputs">
+              <input type="file" id="lyricsFile" accept=".srt,.lrc,.txt" hidden>
+              <button class="btn-sec" id="loadLyrics">Load SRT / LRC</button>
+              <button class="btn-sec" id="tapLyric">Time next line</button>
+            </div>
+            <div class="scope">
+              <label><input type="checkbox" id="syncVocals">Segmented lip-sync</label>
+              <small>Use short shots with native audio lock. Keep the full mix in the final video.</small>
+              <input type="file" id="stemInput" accept="audio/*" hidden>
+              <div class="range-inputs">
+                <button class="btn-sec" id="chooseStem">Add vocal stem</button>
+                <button class="btn-sec" id="clearStem" hidden>Remove stem</button>
+              </div>
+              <small id="stemStatus">Optional · use an isolated vocal track aligned from 0:00.</small>
+            </div>
+            <label><input type="checkbox" id="autoLyrics" checked>Auto-transcribe with Whisper</label>
+            <label><input type="checkbox" id="preserveNsfw" checked>Preserve exact character &amp; attire</label>
+          </div>
+          <div class="pane" id="outputPane" hidden>
+            <label class="field">
+            Aspect Ratio
+            <select id="aspectRatio">
+              <option value="auto" selected>Auto (Match First Picture)</option>
+              <option value="1:1 (Square)">1:1 (Square)</option>
+              <option value="9:16 (Portrait Widescreen)">9:16 (Portrait Widescreen)</option>
+              <option value="16:9 (Widescreen)">16:9 (Widescreen)</option>
+              <option value="3:4 (Portrait Standard)">3:4 (Portrait Standard)</option>
+              <option value="4:3 (Standard)">4:3 (Standard)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            Final upscale
+            <select id="upscaleMode">
+              <option value="relayvsr_2x" selected>RelayVSR 2x (ComfyUI AI Upscale)</option>
+              <option value="ffmpeg_2x">FFmpeg 2x (Instant Sharpen)</option>
+              <option value="rife_48fps_1_5x">RIFE 48fps + 1.5x (ComfyUI PostProc)</option>
+              <option value="none">None (Keep Raw 24fps)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            Blender finish
+            <select id="blenderFinishPreset">
+              <option value="none" selected>None (Skip Blender Finish)</option>
+              <optgroup label="Natural · no camera effects" data-natural>
+                <option value="natural_realism" data-hint="Neutral color, gentle midtones and restrained highlights. Start here for a lifelike look.">Natural Realism</option>
+                <option value="soft_portrait" data-hint="Slightly warmer midtones and softer contrast for close-ups. Keeps fine texture.">Soft Portrait</option>
+                <option value="daylight_documentary" data-hint="Crisper shadows and a touch of cool daylight for exterior shots.">Daylight Documentary</option>
+                <option value="night_detail" data-hint="Opens dark midtones for low light. May also reveal noise.">Night Detail</option>
+              </optgroup>
+              <optgroup label="Stylized · AgX">
+              <option value="cinematic_agx">Cinematic AgX (Balanced Film + Halation)</option>
+              <option value="neon_music_video">Neon Music Video (High Contrast + Strong Glow)</option>
+              <option value="noir_moody">Moody Noir (Cool Shadows + Soft Glow)</option>
+              <option value="warm_film">Warm 35mm Film (Golden Highlights + Halation)</option>
+              </optgroup>
+            </select>
+          </label>
+
+            <small class="finishHint" id="finishHint" hidden></small>
+            <label><input type="checkbox" id="blenderBeatReactive" checked>Beat-reactive Blender finish</label>
+            <label><input type="checkbox" id="planOnlyChk">Review storyboard &amp; make stills before rendering</label>
+            <div class="scope">
+              <section class="clean-lock">
+                <div><h2>Sampling</h2><span>Grid check on</span></div>
+                <select id="sampling" aria-label="Sampling steps for this project">
+                  <option value="clean">Clean · 8 steps (default)</option>
+                  <option value="pi_h3_4step">pi-H3 1.5 · 4 steps</option>
+                  <option value="ref2v_4step">Ref2V Turbo · 4 steps</option>
+                </select>
+                <strong id="samplingInfo">Standard FP16 · 0.44 MP</strong>
+                <label><input type="checkbox" id="steppe">Steppe 2× per shot</label>
+                <small id="steppeHint" hidden>Upscales before decoding at 24 fps. Replaces the final upscale pass.</small>
+                <small id="cinemaStatus" role="status" hidden></small>
+                <small id="samplingNote">Every frame is checked for grid artifacts. Two failed checks stop the render.</small>
+              </section>
+              <label class="field">Local AI prompt refinement
+                <select id="refineMode"><option value="batch">Batch &amp; prepare ahead</option><option value="serial">Full rewrite per clip</option><option value="skip">Keep compiled prompts</option></select>
+              </label>
+              <label><input type="checkbox" id="reuseMedia" checked>Reuse analysis &amp; keep models warm</label>
+              <label><input type="checkbox" id="useNvenc">Hardware encoding <small id="encoderInfo"></small></label>
+            </div>
+            <small id="queueStatus" role="status">Checking ComfyUI queue…</small>
+            <div class="engine-summary-bar"><span class="muted">Active Engine:</span>
+            <span class="chip violet" id="summaryUnetChip">UNET: loading...</span>
+            <span class="chip cyan" id="summaryChainChip">5f Momentum</span>
+            <span class="chip" id="summaryPerfChip">Clean · FP16 · 8 steps</span>
+            <span class="chip" id="summaryLorasChip">LoRAs: ...</span>
+            <span class="chip" id="summaryAiChip">VLM</span>
+</div>
+            <button class="btn-sec" id="openEngineFromCreateBtn">Model &amp; LoRA settings</button>
+            <button class="btn-sec" id="saveDefaultsBtn">Save as defaults</button>
+            <small id="readyHint" role="status"></small>
+          </div>
+        </aside>
+      </div>
+      <dialog id="boardDialog" aria-labelledby="boardTitle">
+        <div class="row-label"><h2 id="boardTitle">Storyboard</h2><button class="tool" id="closeBoard" aria-label="Close storyboard" data-icon="x"></button></div>
+        <textarea id="boardStory" rows="2" placeholder="Describe your story, write one line per shot, or let AI start from lyrics or thumbnails." aria-label="Story for the whole video"></textarea>
+        <div class="boardTools">
+          <button class="btn-sec" id="aiBoard">Plan with AI</button>
+          <button class="btn-sec" id="lineBoard">Use one line per shot</button>
+          <button class="btn-sec" id="lockBoard">Lock all</button>
+          <button class="btn-sec" id="undoBoard" disabled>Undo plan</button>
+          <label class="adultDirection"><input id="boardNsfw" type="checkbox"> NSFW mode · 18+</label>
+          <label title="Send numbered scene thumbnails to your saved vision model"><input id="boardVision" type="checkbox"> Send scene thumbnails to AI</label>
+        </div>
+        <small id="boardInfo" role="status"></small>
+        <div id="boardRows"></div>
+        <div class="boardTools">
+          <label><input type="checkbox" id="reviewBoard">Review prompts &amp; make stills before rendering</label>
+          <span class="spacer"></span>
+          <button id="applyBoard" class="btn-sec">Apply storyboard</button>
+        </div>
+      </dialog>
+      <dialog id="projectDialog">
+        <form method="dialog"><div class="row-label"><h2>Local projects</h2><button class="tool" title="Close" data-icon="x"></button></div></form>
+        <small>Saved in this browser on this computer</small>
+        <div id="projectList"></div>
+        <div class="demoChoices"><button id="horizonDemo">Event Horizon demo</button></div>
+      </dialog>
+    </section>
+
+    <section id="tabImages" class="main-panel" aria-label="Image Studio">
+      <header class="imHead">
+        <div><h1>Image Studio</h1><p>Choose one master and direct a different shot from it each time.</p></div>
+        <div class="imRow">
+          <select id="imEngine" aria-label="Image engine">
+            <option value="moss">MOSS Image · INT8</option>
+            <option value="realism">MOSS Realism · BF16 · 1 MP</option>
+            <option value="image">MiniMax H3 Image · 6 steps</option>
+            <option value="clean">H3 Clean still · 8 steps</option>
+          </select>
+          <button class="btn-sec" id="imRefresh">Check engine</button>
+        </div>
+      </header>
+      <div class="imHealth"><span id="imHealth" role="status">Checking the saved ComfyUI server…</span>
+        <button type="button" class="btn-sec" id="imClean" hidden>Use H3 Clean still</button>
+        <details id="imSetup" hidden><summary>Model setup</summary><div id="imMissing"></div></details>
+      </div>
+      <div class="imGrid">
+        <div class="imCard">
+          <h2><span>01</span> Character master</h2>
+          <label>Saved characters<select id="imLibrary"><option value="">Choose a profile…</option></select></label>
+          <button id="imDrop" class="imCanvas" title="Choose a master image">
+            <span id="imEmpty"><i data-icon="person"></i>Upload a portrait<br>or generate one from text</span>
+            <img id="imMaster" alt="Original master" hidden>
+          </button>
+          <input id="imUpload" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+          <div class="imRow"><button class="btn-sec" id="imChoose">Upload</button><button class="btn-sec" id="imImport">From Create</button></div>
+          <label>Profile name<input id="imName" maxlength="60" placeholder="Lead performer"></label>
+          <label>Identity notes<textarea id="imIdentity" maxlength="300" rows="2" placeholder="Distinctive features to preserve"></textarea></label>
+          <div class="imIdentityTools">
+            <label><input id="imStrict" type="checkbox" checked> Strict identity</label>
+            <label><input id="imCrop" type="checkbox" checked> Add face close-up</label>
+            <p>Strict mode rejects mismatches and unclear faces. Turn it off for objects or groups. A clear, distant face gets a second reference when a slot is free.</p>
+          </div>
+          <div class="imRow"><button class="btn-sec" id="imSave">Save profile</button><button id="imRemove" class="btn-sec" disabled>Forget</button></div>
+          <button class="btn-primary" id="imUse">Use in Create</button>
+          <p>Sets the primary face and turns on storyboard review. Profiles stay in this browser.</p>
+        </div>
+        <div class="imCard imStage">
+          <div class="imHead"><h2><span>02</span> Shot preview</h2><a id="imDownload" hidden>Save PNG ↓</a></div>
+          <div class="imCanvas" id="imStage">
+            <span id="imBlank"><i data-icon="image"></i>Your next take appears here</span>
+            <img id="imPreview" hidden alt="Selected take">
+          </div>
+          <div id="imTakes" aria-label="Recent takes"></div>
+          <p id="imFaceReview" class="faceReview" hidden></p>
+          <p id="imStatus" role="status">Compare takes before choosing a new master or adding a scene.</p>
+          <div class="imRow">
+            <button class="btn-sec" id="imPromote">Set as master</button>
+            <button class="btn-sec" id="imScene">Add to scenes</button>
+          </div>
+        </div>
+        <div class="imCard">
+          <h2><span>03</span> Direction</h2>
+          <label>Generate<select id="imMode"><option value="new">New character from text</option><option value="edit">Shot from master</option><option value="precision">Precision Edit · painted area</option><option value="recolor">Outfit Recolor · local</option></select></label>
+          <section id="imMaskTools" hidden>
+            <p id="imMaskHint"></p>
+            <button type="button" class="btn-sec" id="imPaint">Paint selection</button>
+            <label id="imColorRow">Fabric color<input type="color" id="imColor" value="#1ab6ac"></label>
+            <label id="imStrengthRow">Edit strength <output id="imStrengthValue">55%</output><input type="range" id="imStrength" min="10" max="100" value="55"></label>
+            <small id="imMaskStatus" role="status"></small>
+          </section>
+          <label>Describe the image<textarea id="imPrompt" rows="4" maxlength="2600" placeholder="An adult jazz singer by a rainy window, olive jacket, relaxed expression…"></textarea></label>
+          <div class="imRow">
+            <label>Aspect<select id="imRatio"></select></label>
+            <label>Resolution<select id="imSize"><option value="1">1 MP</option><option value="2">2 MP</option><option value="4">4 MP</option><option value="9">9 MP</option><option value="16">16 MP</option></select></label>
+          </div>
+          <label>Framing<select id="imLens">
+            <option value="">Follow the prompt</option><option>Portrait close-up, 85 mm lens</option>
+            <option>Medium shot, 50 mm lens</option><option>Full body, 35 mm lens</option>
+            <option>Wide establishing shot, 24 mm lens</option><option>Three-quarter profile, 65 mm lens</option>
+          </select></label>
+          <label>Lighting<select id="imLight">
+            <option value="">Natural available light</option><option>Soft window light</option><option>Overcast daylight</option>
+            <option>Golden hour backlight</option><option>Warm stage spotlights</option><option>Low-key practical lights</option>
+          </select></label>
+          <fieldset id="imKeep"><legend>Keep from the master</legend>
+            <label><input type="checkbox" checked disabled> Face</label>
+            <label><input type="checkbox" checked value="hair"> Hair &amp; makeup</label>
+            <label><input type="checkbox" checked value="build"> Build</label>
+            <label><input type="checkbox" checked value="outfit"> Wardrobe</label>
+            <label><input type="checkbox" value="set"> Setting</label>
+            <label><input type="checkbox" value="style"> Visual style</label>
+          </fieldset>
+          <button class="btn-primary" id="imGenerate">Generate image</button>
+          <p id="imGuide">For a color change only, choose Outfit Recolor. For a small AI change, choose Precision Edit.</p>
+        </div>
+      </div>
+      <section class="imCard" id="imBoard">
+        <div class="imHead"><h2><span>04</span> Storyboard keyframes</h2>
+          <div class="imRow"><button class="btn-sec" id="imWrite">Write storyboard</button><button class="btn-sec" id="imProduction">Production</button></div>
+        </div>
+        <p>In Create, add a track, write or generate your storyboard and choose Plan storyboard. Each shot uses the project's saved references and aspect ratio. Framing, lighting and traits above apply to new stills. Start with H3 Clean for faces.</p>
+        <div class="imRow"><select id="imJobs" aria-label="Storyboard awaiting approval"></select>
+          <button id="imReload" class="btn-sec">Refresh plans</button>
+          <label>Keyframe engine<select id="imBoardEngine"></select></label></div>
+        <div id="imReview" hidden>
+          <div class="imRow"><label>Extra direction for the next still or batch<input id="imNotes" maxlength="600" placeholder="Optional · e.g. Keep the window on camera left"></label>
+            <select id="imScope" aria-label="Keyframe frequency"><option value="anchors">Scene starts + every 3 shots</option><option value="starts">Scene starts only</option><option value="all">Every eligible shot</option></select>
+            <button class="btn-primary" id="imBatch">Make missing stills</button><button class="btn-sec" id="imStop" hidden>Stop after still</button>
+          </div>
+          <p id="imProgress" role="status"></p><div id="imShots" class="reviewing"></div>
+        </div>
+      </section>
+    </section>
+
+    <dialog id="imMaskDialog" aria-label="Paint the area to edit">
+      <div class="imHead"><h2>Paint the area to edit</h2><button class="btn-sec" id="imMaskCancel">Cancel</button></div>
+      <div class="imRow" id="imBrushes">
+        <button class="btn-sec" data-brush="paint" aria-pressed="true">Brush</button>
+        <button class="btn-sec" data-brush="erase" aria-pressed="false">Erase</button>
+        <button class="btn-sec" data-brush="wand" aria-pressed="false">Select similar</button>
+        <label id="imBrushRow">Size <input id="imBrush" type="range" min="2" max="140" value="32"></label>
+        <label id="imToleranceRow" hidden>Tolerance <input id="imTolerance" type="range" min="1" max="100" value="24"></label>
+        <button class="btn-sec" id="imUndoMask">Undo</button><button class="btn-sec" id="imClearMask">Clear</button>
+        <label>Zoom <select id="imZoom"><option value="1">Fit</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+      </div>
+      <div id="imMaskViewport"><div id="imMaskSurface"><canvas id="imMaskBase"></canvas><canvas id="imMaskCanvas"></canvas></div></div>
+      <div class="imHead"><p id="imPaintHint">Paint over the fabric. Only the highlighted area can change.</p><button class="btn-primary" id="imMaskApply">Use selection</button></div>
+    </dialog>
+    <section id="tabVoice" class="main-panel" aria-label="Voice Studio">
+      <header class="voiceHead">
+        <div><h1>Voice Studio</h1><p>Record dialogue and narration for your video.</p></div>
+        <small id="voiceHealth">Checking Qwen3-TTS…</small>
+      </header>
+      <details id="stemStudio">
+        <summary>Separate voices from video or audio <small>Hybrid Demucs · Local</small></summary>
+        <div class="voiceCard">
+          <small>Split the first audio track into voices and background. Speech, singing and effects can overlap. Listen to both tracks before using them.</small>
+          <div class="vRow">
+            <button class="btn-sec" id="sepChoose" type="button">Choose video or audio</button>
+            <button class="btn-sec" id="sepCurrent" type="button">Use Create track</button>
+            <input id="sepFile" type="file" accept="audio/*,video/*,.mkv,.mov,.webm,.m4a,.flac" hidden>
+            <small id="sepName">No file selected</small>
+          </div>
+          <div class="vRow">
+            <label>Start (s)<input id="sepStart" type="number" min="0" step="0.01" value="0"></label>
+            <label>Length (s)<input id="sepLength" type="number" min="0.5" max="1800" step="0.01" placeholder="To end · max 30 min"></label>
+            <label>Device<select id="sepDevice"><option value="auto">Auto · GPU first</option><option value="gpu">GPU only · CUDA</option><option value="cpu">CPU only</option></select></label>
+            <button class="btn-primary" id="sepRun" type="button" disabled>Separate tracks</button>
+          </div>
+          <p role="status" id="sepStatus">Up to 2 GiB per file. Your original stays unchanged.</p>
+          <div id="sepResult" hidden>
+            <small id="sepSummary"></small>
+            <div class="voiceGrid">
+              <article>
+                <h2>Background</h2>
+                <audio controls id="sepBackground"></audio>
+                <div class="vRow">
+                  <a class="btn-sec" id="sepSaveBackground">Save WAV</a>
+                  <button class="btn-sec" id="sepUseBackground">Use in Create</button>
+                  <button class="btn-sec" id="sepMix">Mix new dialogue</button>
+                </div>
+              </article>
+              <article>
+                <h2>Isolated voices</h2>
+                <audio controls id="sepVoices"></audio>
+                <div class="vRow">
+                  <a class="btn-sec" id="sepSaveVoices">Save WAV</a>
+                  <button class="btn-sec" id="sepUseVoices">Use in Create</button>
+                </div>
+                <div class="vRow">
+                  <label>Sample length (s)<input type="number" id="sepSampleLength" min="3" max="12" step=".1" value="6"></label>
+                  <button class="btn-sec" id="sepSample">Take sample at playhead</button>
+                </div>
+                <small>Pause the voice track at a clear line. Use only your voice or one you have permission to clone.</small>
+              </article>
+            </div>
+          </div>
+        </div>
+      </details>
+      <div class="voiceGrid">
+        <div class="voiceCard">
+          <h2>1. Choose a voice</h2>
+          <label>Voice engine<select id="vEngine">
+            <option value="qwen">Qwen3-TTS · Multilingual</option>
+            <option value="roleplay">Roleplay · Lure-TTS · English</option>
+          </select></label>
+          <div class="voiceModes">
+            <button id="vPresets" aria-pressed="true">Built-in voices</button>
+            <button id="vClone" aria-pressed="false">Clone a voice</button>
+          </div>
+          <label id="vSpeakerRow">Speaker<select id="vSpeaker"></select></label>
+          <div id="vReference" hidden>
+            <div class="vRow">
+              <label>Saved voices<select id="vProfiles"><option value="">New recording</option></select></label>
+              <button id="vForget" class="btn-sec" disabled>Delete</button>
+            </div>
+            <p id="vRefHelp">Use 3–30 seconds of one person speaking clearly, without music or reverb.</p>
+            <div class="vRow">
+              <button id="vChoose" class="btn-sec">Upload sample</button>
+              <input type="file" id="vFile" hidden accept="audio/*,.wav,.flac,.mp3,.m4a,.webm">
+              <button id="vRecord" class="btn-sec">Record mic</button>
+            </div>
+            <audio id="vSample" controls hidden></audio>
+            <label>Reference transcript <small id="vTranscriptHint">Optional · improves likeness</small>
+              <textarea id="vTranscript" rows="2" maxlength="1500" placeholder="Type the exact words in the sample."></textarea>
+            </label>
+            <label class="vCheck"><input id="vAllowed" type="checkbox">This is my voice or I have permission to clone it.</label>
+            <div class="vRow"><label>Voice name<input type="text" id="vName" maxlength="60" placeholder="Lead performer"></label>
+              <button id="vSave" class="btn-sec">Save voice</button></div>
+            <small>Saved samples stay in this browser. Generation runs on the Studio computer.</small>
+          </div>
+          <div class="vRow">
+            <label>Language<select id="vLang"></select></label>
+            <label>Device<select id="vDevice" aria-describedby="vDeviceHelp"><option value="auto">Auto · GPU first</option><option value="gpu">GPU only · NVIDIA CUDA</option><option value="cpu">CPU only</option></select></label>
+          </div>
+          <small id="vDeviceHelp">Auto uses the local GPU with at least 4 GiB free and can fall back to CPU.</small>
+          <div id="vActing" hidden>
+            <label>Acting direction <small>Optional · applies to the whole take</small>
+              <textarea id="vDirection" maxlength="300" rows="2" placeholder="Quiet and conversational. Trying to hide the fear."></textarea>
+            </label>
+            <div class="vRow">
+              <select id="vMood" aria-label="Insert an emotion"></select>
+              <select id="vSound" aria-label="Insert a vocal sound"></select>
+              <select id="vCast" aria-label="Insert a character"></select>
+            </div>
+            <small>Insert tags at the cursor. An emotion lasts until the next emotion or character. Use one or two sounds per sentence.</small>
+            <small id="vExample"></small>
+          </div>
+          <div class="vScript">
+            <label for="vText">Script <small id="vCount">0 / 10,000</small></label>
+            <textarea id="vText" rows="8" aria-describedby="vCount vScriptHelp vTagHint" placeholder="Write dialogue or paste a longer narration…"></textarea>
+            <small id="vScriptHelp">Long scripts are read in sections and saved as one take.</small>
+            <small id="vTagHint" role="status" hidden></small>
+          </div>
+          <button class="btn-primary" id="vGenerate" disabled><i data-icon="wave"></i> Generate take</button>
+          <button class="btn-sec" id="vAudition" disabled title="Highlight a passage in Script to try it without adding it to the mix.">Audition selected text</button>
+          <p role="status" id="vMessage">Each take can be played and downloaded separately.</p>
+        </div>
+        <div class="voiceCard">
+          <h2>2. Arrange takes</h2>
+          <p id="vEmpty">Your takes will appear here. Check the ones to include in the mix.</p>
+          <div id="vTakes"></div>
+          <div class="vRow">
+            <label>Insert at<select id="vAt"><option value="next">After last line</option><option value="time">Create playhead</option></select></label>
+            <label>Pause between lines (s)<input type="number" id="vGap" value="0.35" min="0" max="30" step="0.05"></label>
+          </div>
+          <button class="btn-sec" id="vSequence">Arrange checked takes in order</button>
+          <hr>
+          <h2>3. Mix for video</h2>
+          <small>Speech levels are balanced across takes. Individual WAV downloads keep their original levels.</small>
+          <label>Soundtrack<select id="vBed"><option value="solo">Voice only · new soundtrack</option><option value="mix">Mix over Create track</option><option value="separated" id="sepBed" disabled>Mix over separated background</option></select></label>
+          <small id="vTrack"></small>
+          <label id="vMusicRow" hidden>Music level <output id="vLevel">−12 dB</output><input type="range" id="vMusic" min="-40" max="0" value="-12"></label>
+          <label>Delivery<select id="vDelivery"><option value="dialogue">On camera · lip-sync to speech</option><option value="narration">Narration · off camera</option></select></label>
+          <small id="vDeliveryInfo"></small>
+          <div class="vRow"><button class="btn-sec" id="vPreview" disabled>Preview mix</button>
+            <a id="vDownload" class="btn-sec" hidden>Save WAV</a>
+            <button class="btn-primary" id="vApply" disabled>Use in Create</button></div>
+          <audio id="vMix" controls hidden></audio>
+          <p id="vMixInfo" role="status"></p>
+          <button class="btn-sec" id="vUndo" hidden>Restore previous soundtrack</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRODUCTION & STORYBOARD ==================== -->
+    <section id="tabProduction" class="main-panel">
+      <div class="project-switcher">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:240px;">
+          <strong style="font-size:13px;color:#fff;">Active Project:</strong>
+          <select id="jobSelectDropdown" style="min-width:250px;max-width:440px;flex:1;"></select>
+          <span class="badge" id="jobBadge">idle</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-resume" id="startRenderBtn" type="button" style="display:none;">&#9654; Approve Storyboard &amp; Start Rendering</button>
+          <button class="btn-resume" id="resumeBtn" type="button" style="display:none;">&#9654; Resume Job</button>
+          <button class="btn-danger" id="cancelBtn" type="button" style="display:none;">Cancel</button>
+          <button class="btn-sec" id="refreshProdJobsBtn" type="button" style="padding:7px 12px;">Refresh</button>
+        </div>
+      </div>
+
+      <div id="prodEmptyState" class="card" style="text-align:center;padding:42px 24px;">
+        <h3 style="margin:0 0 8px;color:#fff;">No Project Selected Yet</h3>
+        <p class="muted" style="margin:0 0 16px;">Start a new music video in Create or open any past project from the Gallery.</p>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn-primary" id="prodGoCreateBtn" type="button">Go to Create</button>
+          <button class="btn-sec" id="prodGoGalleryBtn" type="button">Browse Gallery</button>
+        </div>
+      </div>
+
+      <div id="jobCard" style="display:none;">
+        <!-- Cinema Output Player -->
+        <div id="resultSection" class="card" style="display:none;">
+          <div class="card-head">
+            <h2 class="card-title" id="prodResultHeading">Final Cinema Render</h2>
+            <div class="btn-row">
+              <button class="btn-sec" id="openResultTheaterBtn" type="button">Fullscreen Theater</button>
+              <a id="downloadFinalBtn" class="btn-primary" style="padding:8px 16px;font-size:13px;" download>Download Final Video</a>
+              <a id="downloadRawBtn" class="btn-sec" download style="display:none;">Download 24fps</a>
+              <button class="btn-sec" id="captureStill">Add current frame to Media</button>
+              <a id="contactSheetBtn" class="btn-sec" target="_blank" style="display:none;">Contact Sheet</a>
+            </div>
+          </div>
+          <div class="result-video-wrap">
+            <video id="resultVideo" controls playsinline></video>
+          </div>
+          <div class="btn-row" style="margin-top:12px;justify-content:flex-end;">
+            <select id="reupscaleSelect">
+              <option value="relayvsr_2x">RelayVSR 2x</option>
+              <option value="ffmpeg_2x">FFmpeg 2x</option>
+              <option value="rife_48fps_1_5x">RIFE 48fps + 1.5x</option>
+            </select>
+            <button class="btn-sec" id="reupscaleBtn" type="button">Re-Upscale Complete Video</button>
+          </div>
+          <section class="finishBar" aria-label="Blender finish">
+            <div class="finishPick">
+              <label for="reBlenderPreset">Blender finish</label>
+              <select id="reBlenderPreset"></select>
+              <small class="finishHint" id="reFinishHint"></small>
+            </div>
+            <div class="btn-row">
+              <label><input type="checkbox" id="reBlenderBeats"> Beat effects</label>
+              <button class="btn-sec" id="previewFinish" type="button">Preview current frame</button>
+              <button class="btn-sec" id="reBlenderFinishBtn" type="button">Apply Blender Finish</button>
+            </div>
+          </section>
+          <dialog id="finishCompare" aria-labelledby="finishTitle">
+            <div class="card-head">
+              <strong id="finishTitle"></strong>
+              <button class="btn-sec" id="closeFinish" type="button">Close</button>
+            </div>
+            <div id="finishPair">
+              <img id="finishBefore" alt="Source before Blender finishing">
+              <img id="finishAfter" alt="Selected Blender finish">
+              <span>Original</span><span id="finishName"></span>
+              <i></i>
+            </div>
+            <input id="finishSplit" type="range" min="0" max="100" value="50" aria-label="Compare original on left with selected finish on right">
+            <small>Slide to compare. Close to try another look, or apply the finish to the full video.</small>
+          </dialog>
+        </div>
+
+        <!-- Live Progress + Telemetry -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title" id="jobTitle">Job Status</h2>
+            <span class="muted" id="etaText"></span>
+          </div>
+
+          <div class="stepper" id="stepper">
+            <span class="step-pill" data-step="analyzing">1. Analyze Character &amp; Lyrics</span>
+            <span class="step-pill" data-step="rendering">2. Render &amp; check clips</span>
+            <span class="step-pill" data-step="assembling">3. Stitch Complete Video</span>
+            <span class="step-pill" data-step="upscaling">4. Upscale Complete Video</span>
+            <span class="step-pill" data-step="finishing">5. Blender Finish</span>
+            <span class="step-pill" data-step="completed">6. Ready</span>
+          </div>
+
+          <div id="jobError" class="err-banner" style="display:none;"></div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="muted" id="progressText" style="margin-bottom:8px;">Waiting...</div>
+
+          <div class="waveform" id="waveform"></div>
+
+          <div id="aiLockPreview" style="display:none;padding:11px 13px;border-radius:11px;background:#07141e;border:1px solid var(--border);font-size:12px;color:#cbd5e1;">
+            <div style="font-weight:650;color:var(--cyan);margin-bottom:5px;">AI Character Lock, Story &amp; Lip-Sync Summary</div>
+            <div id="aiLockBody"></div>
+          </div>
+        </div>
+
+        <!-- Storyboard & Per-Clip Director -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Interactive Storyboard &amp; Per-Clip Re-Roll</h2>
+            <span class="muted">Click any clip to edit its beat/lyrics or re-roll with a new seed</span>
+          </div>
+
+          <div id="clipEditorPanel" style="display:none;margin-bottom:14px;padding:14px;border-radius:13px;background:#08171f;border:1px solid rgba(47, 228, 199,0.5);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+              <div>
+                <strong id="clipEditorTitle" style="font-size:13.5px;color:var(--cyan);">Edit Clip</strong>
+                <span id="clipEditorMeta" class="muted" style="margin-left:8px;"></span>
+              </div>
+              <button class="mini-btn" id="closeClipEditorBtn" type="button" style="font-size:18px;">&times;</button>
+            </div>
+            <div id="checkShotPanel" hidden>
+              <button class="btn-sec" id="compareAction">Compare clip with AI</button>
+              <small>Send three sample frames and the saved action to your configured vision model.</small>
+              <img hidden id="compareStrip" alt="Early, middle and late frames from the shot" style="width:100%;max-width:900px;display:block;margin-top:8px">
+              <p id="compareVerdict" role="status"></p>
+            </div>
+            <label id="unlockRow" hidden><input type="checkbox" id="unlockShot">Unlock approved action and lyrics to edit this shot</label>
+            <div id="shotTargets" class="range-inputs">
+              <label class="field">First frame<select id="editFirst"></select></label>
+              <label class="field">Last frame<select id="editLast"></select></label>
+            </div>
+            <div style="display:grid;gap:8px;">
+              <label class="field">
+                Story Beat / Action &amp; Camera
+                <input type="text" id="editClipStoryBeat" placeholder="e.g., slow orbit close-up while singing under neon spotlight" />
+              </label>
+              <label class="field">
+                Lyrics Line (&lt;d&gt;[English] ...&lt;/d&gt;)
+                <input type="text" id="editClipLyrics" placeholder="Lyrics sung during this clip (leave blank for performance look)" />
+              </label>
+              <label class="field">
+                Full Render Prompt (optional override — leave untouched to rebuild from Story Beat + Lyrics)
+                <div id="clipReferenceNotice" class="muted" hidden></div>
+                <textarea id="editClipPrompt" style="min-height:68px;"></textarea>
+              </label>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" id="rechainFollowingChk" checked />
+                Re-chain following clips (recommended when pose/framing changes)
+              </label>
+              <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-sec" id="saveClipEditsBtn" type="button">Save Text Edits</button>
+                <button class="btn-primary" id="rerollClipBtn" type="button" style="padding:8px 16px;font-size:13px;">Re-roll Clip &amp; Re-Stitch</button>
+              </div>
+            </div>
+          </div>
+
+          <section id="stillTools" hidden aria-label="Storyboard stills">
+            <div><strong>Storyboard stills</strong>
+              <p id="stillHint"></p>
+              <p id="stillStatus" role="status"></p>
+            </div>
+            <div class="stillActions">
+              <button class="btn-sec" id="stillStudio">Image Studio</button>
+              <select id="stillEngine" aria-label="Storyboard image engine">
+                <option value="clean">H3 Clean still · 8 steps</option>
+                <option value="moss">MOSS Image · Edit LoRA</option>
+                <option value="realism">MOSS Realism · BF16</option>
+                <option value="image">MiniMax H3 Image · 6 steps</option>
+              </select>
+              <select id="stillScope" aria-label="Shots to illustrate">
+                <option value="anchors">Scene starts + every 3 shots</option>
+                <option value="starts">Scene starts only</option>
+                <option value="all">All shots with actions</option>
+              </select>
+              <label><input id="stillStrict" type="checkbox" checked> Strict identity</label>
+              <label><input id="stillCrop" type="checkbox" checked> Face close-up</label>
+              <button type="button" id="makeStills" class="btn-sec">Make stills</button>
+              <button type="button" id="stopStills" class="btn-sec" hidden>Stop after this still</button>
+            </div>
+          </section>
+          <dialog id="stillCompare" aria-labelledby="stillTitle">
+            <div class="card-head"><strong id="stillTitle"></strong><button type="button" class="mini-btn" id="closeStill">Close</button></div>
+            <div class="stillPair">
+              <figure><img id="stillFace" alt="Original reference"><figcaption id="stillSource"></figcaption></figure>
+              <figure><img id="stillPreview" alt="Storyboard still"><figcaption id="stillCaption"></figcaption></figure>
+            </div>
+            <p id="stillAction"></p>
+            <p id="stillFaceReview" class="faceReview" hidden></p>
+            <div class="stillActions" id="stillChoices"></div>
+          </dialog>
+          <dialog id="guideEditor" aria-labelledby="guideTitle">
+            <div class="card-head"><strong id="guideTitle">Timed guides</strong><button type="button" class="mini-btn" id="closeGuides">Close</button></div>
+            <p id="guideHelp"></p>
+            <div id="guideList"></div>
+            <div id="guideForm">
+              <img id="guidePreview" alt="Selected guide">
+              <div>
+                <label class="field">Image<select id="guideSource"></select></label>
+                <label class="field">Seconds into this shot<input type="number" id="guideTime" min="0.042" step="any"></label>
+                <button id="addGuide" class="btn-primary" type="button">Add guide</button>
+              </div>
+            </div>
+            <p id="guideMessage" role="status"></p>
+          </dialog>
+          <div class="clip-grid" id="clipGrid"></div>
+        </div>
+
+        <!-- Collapsible Console -->
+        <details class="card">
+          <summary style="cursor:pointer;font-size:13.5px;font-weight:600;color:#e2e8f0;">Live Render &amp; Pipeline Logs</summary>
+          <div class="log-box" id="logBox"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CINEMA GALLERY ==================== -->
+    <section id="tabGallery" class="main-panel">
+      <div class="hero-banner">
+        <div>
+          <div class="hero-eyebrow">Cinema Vault &amp; Screening Room</div>
+          <h1 class="hero-title">Music Video &amp; Asset Gallery</h1>
+          <p class="hero-desc">Hover any card for instant motion preview, open renders in Fullscreen Theater, ★ favorite your best cuts, rename or clean up drafts, and reuse any 3D Pre-Vis pass or Character Sheet in one click.</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="kpi-chip">
+            <span class="kpi-val" id="galKpiVideos">0</span>
+            <span class="kpi-lbl">Music Videos</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-val" id="galKpiFavs">0</span>
+            <span class="kpi-lbl">Favorites</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-val" id="galKpiPrevis">0</span>
+            <span class="kpi-lbl">3D Pre-Vis</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-val" id="galKpiStills">0</span>
+            <span class="kpi-lbl">Sheets &amp; Stills</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" type="button" data-gal-tab="galVideosPane">Music Videos <span class="nav-pill-count" id="galTabCountVideos">0</span></button>
+        <button class="sub-tab-btn" type="button" data-gal-tab="galPrevisPane">3D Pre-Vis &amp; Passes <span class="nav-pill-count" id="galTabCountPrevis">0</span></button>
+        <button class="sub-tab-btn" type="button" data-gal-tab="galImagesPane">Stages &amp; Character Sheets <span class="nav-pill-count" id="galTabCountImages">0</span></button>
+        <button class="btn-sec" id="refreshGalleryBtn" type="button" style="margin-left:auto;">&#8635; Refresh Vault</button>
+      </div>
+
+      <!-- Gallery Pane 1: Music Videos -->
+      <div id="galVideosPane" class="gal-pane">
+        <div class="gallery-toolbar">
+          <div class="filter-pills" id="galleryStatusFilters">
+            <button class="filter-pill active" type="button" data-status-filter="all">All</button>
+            <button class="filter-pill" type="button" data-status-filter="favorites">&#9733; Favorites</button>
+            <button class="filter-pill" type="button" data-status-filter="completed">Completed</button>
+            <button class="filter-pill" type="button" data-status-filter="active">Active / Storyboard</button>
+            <button class="filter-pill" type="button" data-status-filter="resumable">Failed / Resumable</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;justify-content:flex-end;">
+            <input type="text" id="gallerySearch" placeholder="Search title, model, story..." style="min-width:190px;max-width:260px;" />
+            <select id="galleryAspectFilter">
+              <option value="all">All Aspect Ratios</option>
+              <option value="16:9">16:9 Widescreen</option>
+              <option value="9:16">9:16 Portrait</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="3:4">3:4</option>
+              <option value="4:3">4:3</option>
+            </select>
+            <select id="gallerySort">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="duration_desc">Longest Duration</option>
+              <option value="title_asc">Title A–Z</option>
+            </select>
+            <button class="btn-sec" id="galleryDensityBtn" type="button" title="Toggle Grid / Compact density">Compact</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryVideoGrid"></div>
+      </div>
+
+      <!-- Gallery Pane 2: 3D Pre-Vis & Depth/Normal Passes -->
+      <div id="galPrevisPane" class="gal-pane" style="display:none;">
+        <div class="gallery-grid" id="galleryPrevisGrid"></div>
+      </div>
+
+      <!-- Gallery Pane 3: Rendered Stages, Photoreal Stills & Character Sheets -->
+      <div id="galImagesPane" class="gal-pane" style="display:none;">
+        <div class="gallery-toolbar">
+          <div class="filter-pills" id="galleryImgKindFilters">
+            <button class="filter-pill active" type="button" data-img-filter="all">All Stills</button>
+            <button class="filter-pill" type="button" data-img-filter="character_sheet">Character Sheets</button>
+            <button class="filter-pill" type="button" data-img-filter="photoreal">Photoreal H3 Restyles</button>
+            <button class="filter-pill" type="button" data-img-filter="stage">3D Stage Angles</button>
+          </div>
+        </div>
+        <div class="gallery-grid compact" id="galleryImagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 3D BLENDER STUDIO ==================== -->
+    <section id="tabStudio3d" class="main-panel">
+      <div class="hero-banner">
+        <div>
+          <div class="hero-eyebrow">Blender 5.2 LTS + DAZ 3D + Mustard Poses</div>
+          <h1 class="hero-title">3D Virtual Production Studio</h1>
+          <p class="hero-desc">Render locked 4-view character turnaround sheets, consistent multi-angle EEVEE AgX stages, and Flick-style animated Pre-Vis clips with Pose-to-Pose choreography and Z-Depth / Normal passes.</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="kpi-chip">
+            <span class="kpi-val" id="studio3dKpiChars">...</span>
+            <span class="kpi-lbl">3D Assets</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-val" id="studio3dKpiPoses">251</span>
+            <span class="kpi-lbl">Mustard Poses</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-val" id="studio3dKpiDaz">284</span>
+            <span class="kpi-lbl">DAZ Library</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="engine-summary-bar" style="margin-top:0;margin-bottom:16px;">
+        <div>
+          <strong style="color:var(--cyan);">Staged for Create Tab:</strong>
+          <span class="muted" id="blenderLibSummary" style="margin-left:8px;">3D Character Sheets · Stages · Pre-Vis Motion · DAZ Library</span>
+        </div>
+        <button class="btn-primary" id="studio3dToCreateBtn" type="button" style="padding:7px 15px;font-size:12.5px;">Use Staged Assets in Create &rarr;</button>
+      </div>
+
+      <div class="card" id="blenderStagePanel">
+        <div class="studio-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="studio-tab active" id="tabCharSheet" type="button" data-pane="paneCharSheet">1. 3D Character Sheet</button>
+          <button class="studio-tab" id="tabStage" type="button" data-pane="paneStage">2. 3D Stage &amp; Camera Angles</button>
+          <button class="studio-tab" id="tabPrevis" type="button" data-pane="panePrevis">3. Flick 3D Pre-Vis Motion</button>
+          <button class="studio-tab" id="tabDaz" type="button" data-pane="paneDaz">4. DAZ 3D Archive Browser</button>
+        </div>
+
+        <!-- Pane 1: 3D Character Turnaround Sheet -->
+        <div id="paneCharSheet" class="studio-pane">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="charSearchInput" placeholder="Search 3D assets (e.g. judy, panam, eve, cammy, bond)..." style="flex:1;min-width:180px;" />
+            <select id="charCategoryFilter" style="width:185px;">
+              <option value="all" selected>All Categories</option>
+              <option value="characters">Characters</option>
+              <option value="gifdoozer_model">3D Models</option>
+              <option value="environments">Stages &amp; Environments</option>
+              <option value="gifdoozer_prop">Props</option>
+              <option value="gifdoozer_animation">Animations</option>
+            </select>
+            <label class="toggle-pill" style="padding:5px 10px;">
+              <input type="checkbox" id="includeBrokenChars" /> Include incomplete textures
+            </label>
+            <button class="btn-sec" id="refreshCharLibBtn" type="button">Reload</button>
+            <button class="btn-primary" id="rescanInventoryBtn" type="button" style="padding:7px 12px;font-size:12px;">&#8635; Update Inventory</button>
+          </div>
+          <div id="rescanStatusText" class="muted" style="margin-top:6px;"></div>
+          <div id="charLibGrid" class="lib-grid"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:12px;">
+            <div>
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">Selected Character &amp; Outfit Collections: <strong id="selectedCharName" style="color:#fff;">None</strong></div>
+              <div id="charCollectionsBox" style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);">Pick a character card above</div>
+            </div>
+            <label class="field">
+              Mustard Start Pose (G8 / G8.1 Poses · Optional)
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="poseFilterInput" placeholder="Filter pose..." style="width:42%;" />
+                <select id="charPoseSelect" style="flex:1;min-width:0;">
+                  <option value="">Default Rest / Scene Pose</option>
+                </select>
+              </div>
+            </label>
+            <button class="btn-primary" id="renderCharSheetBtn" type="button" disabled style="padding:9px 15px;font-size:12.5px;">Render 3D Turnaround Sheet</button>
+          </div>
+          <div id="charSheetStatus" class="muted" style="margin-top:8px;">Pick a 3D character from your configured Blender library to render a clean 4-view + 2&times;2 turnaround sheet with locked lighting &amp; outfit.</div>
+          <div id="charSheetResult" style="display:none;margin-top:12px;padding:12px;border-radius:12px;background:#07141e;border:1px solid var(--border);">
+            <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+              <img id="charSheetImg" style="width:185px;height:185px;object-fit:contain;border-radius:10px;background:#050b11;border:1px solid var(--border);" />
+              <div style="flex:1;min-width:220px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <button class="btn-primary" id="useCharSheetBtn" type="button" style="padding:7px 13px;font-size:12px;">+ Lock 2&times;2 Sheet as Character Ref (&lt;Pic 1&gt;)</button>
+                  <button class="btn-sec" id="useCharViewsBtn" type="button" style="padding:7px 12px;font-size:12px;">+ Use 4 Angles as Character Refs</button>
+                  <a class="btn-sec" id="downloadCharBlendLink" target="_blank" style="padding:7px 11px;font-size:12px;">Download .blend</a>
+                </div>
+                <div id="charViewsStrip" class="thumb-strip" style="margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 2: 3D Stage & Camera Shots -->
+        <div id="paneStage" class="studio-pane" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+            <div class="muted">Consistent multi-angle 3D stage renders (+ optional selected 3D character standing on stage)</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <a class="btn-sec" id="downloadBlendLink" target="_blank" style="display:none;">Download .blend Scene</a>
+              <button class="btn-sec" id="addAllStageBtn" type="button" style="display:none;">+ Add All Angles to Pictures</button>
+              <button class="btn-primary" id="renderStageBtn" type="button" style="padding:8px 15px;font-size:12.5px;">Render 3D Stage Angles</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.25fr 1.25fr 0.7fr auto;gap:10px;align-items:end;">
+            <label class="field">
+              3D Stage Preset
+              <select id="stagePreset">
+                <option value="neon_stage" selected>Neon Concert Stage (Spotlights + Reflective Floor)</option>
+                <option value="moonlit_water">Moonlit River &amp; Mist (Moon Backlight + Ripple Floor)</option>
+                <option value="dark_studio_spotlights">Dark Studio Spotlights (Key/Rim + Cyclorama)</option>
+                <option value="cyberpunk_rain">Cyberpunk Neon Alley (Wet Street + Towers)</option>
+              </select>
+            </label>
+            <label class="field">
+              Stage Composition
+              <select id="stageMode">
+                <option value="empty_stage" selected>3D Environment Camera Angles</option>
+                <option value="character_3d">Place Selected 3D Character on Stage</option>
+                <option value="photo_in_stage">Frame 1st Picture in 3D Stage</option>
+              </select>
+            </label>
+            <label class="field">
+              Angles
+              <select id="stageAngles">
+                <option value="2">2 Angles</option>
+                <option value="3">3 Angles</option>
+                <option value="4" selected>4 Angles</option>
+                <option value="6">6 Angles</option>
+              </select>
+            </label>
+            <label class="field" style="align-items:center;">
+              Accent
+              <input type="color" id="stageAccentColor" value="#49efdb" style="height:36px;width:54px;padding:2px;cursor:pointer;" />
+            </label>
+          </div>
+          <div id="stageStatusText" class="muted" style="margin-top:8px;">Renders EEVEE AgX stage camera angles locally via Blender 5.2; click &#10024; on any angle to photorealize before sending to Create.</div>
+          <div id="stagePreviewGrid" class="thumb-strip" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- Pane 3: Flick-Style 3D Pre-Vis Motion Video -->
+        <div id="panePrevis" class="studio-pane" style="display:none;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+            <label class="field">
+              3D Stage Setting
+              <select id="previsPreset">
+                <option value="neon_stage" selected>Neon Concert Stage</option>
+                <option value="moonlit_water">Moonlit River &amp; Mist</option>
+                <option value="dark_studio_spotlights">Dark Studio Spotlights</option>
+                <option value="cyberpunk_rain">Cyberpunk Neon Alley</option>
+              </select>
+            </label>
+            <label class="field">
+              Camera Trajectory
+              <select id="previsCameraMove">
+                <option value="orbit_arc" selected>75&deg; Hero Orbit Arc</option>
+                <option value="dolly_push">Cinematic Dolly Push-In</option>
+                <option value="crane_reveal">Low-Angle Crane Reveal</option>
+                <option value="handheld_sway">Music-Video Handheld Sway</option>
+              </select>
+            </label>
+            <label class="field">
+              Performer in Pre-Vis
+              <select id="previsCharacterSelect">
+                <option value="">3D Silhouette (Blocking)</option>
+              </select>
+            </label>
+            <label class="field">
+              End Pose (Choreography)
+              <select id="previsEndPoseSelect">
+                <option value="">Same as Start Pose</option>
+              </select>
+            </label>
+            <label class="field">
+              Length
+              <select id="previsDuration">
+                <option value="4">4s (96f)</option>
+                <option value="5" selected>5s (120f)</option>
+                <option value="8">8s (192f)</option>
+              </select>
+            </label>
+            <label class="field" style="align-items:center;">
+              Accent
+              <input type="color" id="previsAccentColor" value="#49efdb" style="height:36px;width:44px;padding:2px;cursor:pointer;" />
+            </label>
+            <button class="btn-primary" id="renderPrevisBtn" type="button" style="padding:9px 14px;font-size:12.5px;">Render 3D Pre-Vis</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <div id="previsStatusText" class="muted">Flick-style workflow: render animated Blender 3D camera + pose-to-pose blocking + Z-Depth &amp; Normal passes.</div>
+            <label class="toggle-pill" style="padding:4px 10px;font-size:11px;">
+              <input type="checkbox" id="previsExportPasses" checked />
+              Export Z-Depth &amp; Normal control passes
+            </label>
+          </div>
+          <div id="previsResultBox" style="display:none;margin-top:12px;padding:12px;border-radius:12px;background:#07141e;border:1px solid var(--border);">
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+              <video id="previsVideo" controls muted loop style="width:210px;max-height:190px;border-radius:10px;background:#000;"></video>
+              <div style="flex:1;min-width:220px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn-primary" id="usePrevisBtn" type="button" style="padding:7px 13px;font-size:12px;">+ Use as Motion Ref (&lt;Video 1&gt;) &amp; Start Frame</button>
+                  <button class="btn-sec" id="usePrevisMotionOnlyBtn" type="button" style="padding:7px 10px;font-size:12px;">Motion Ref Only</button>
+                  <button class="btn-sec" id="photorealPrevisBtn" type="button" style="padding:7px 10px;font-size:12px;" title="Restyle the raw Blender 1st frame into a photoreal 35mm cinema photo via ComfyUI H3">&#10024; Photoreal 1st Frame</button>
+                  <button class="btn-sec" id="usePrevisDepthBtn" type="button" style="padding:7px 10px;font-size:12px;display:none;">+ Use Z-Depth Control</button>
+                  <button class="btn-sec" id="usePrevisNormalBtn" type="button" style="padding:7px 10px;font-size:12px;display:none;">+ Use Normal Control</button>
+                  <a class="btn-sec" id="downloadPrevisDepthLink" target="_blank" style="padding:7px 10px;font-size:12px;display:none;">Z-Depth MP4</a>
+                  <a class="btn-sec" id="downloadPrevisNormalLink" target="_blank" style="padding:7px 10px;font-size:12px;display:none;">Normal MP4</a>
+                  <a class="btn-sec" id="downloadPrevisBlendLink" target="_blank" style="padding:7px 10px;font-size:12px;">Download .blend</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 4: DAZ 3D Archive Browser -->
+        <div id="paneDaz" class="studio-pane" style="display:none;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="dazSearchInput" placeholder="Search DAZ items (e.g. cammy, ada, outfit, hair, bunny)..." style="flex:1;min-width:180px;" />
+            <select id="dazFigureSelect" style="width:120px;">
+              <option value="">All Figures</option>
+              <option value="G8F">G8F</option>
+              <option value="G9">G9</option>
+              <option value="G3F">G3F</option>
+              <option value="G8M">G8M</option>
+              <option value="G3M">G3M</option>
+              <option value="G2F">G2F</option>
+            </select>
+            <select id="dazTypeSelect" style="width:130px;">
+              <option value="">All Types</option>
+              <option value="character">Character</option>
+              <option value="clothing">Clothing</option>
+              <option value="hair">Hair</option>
+              <option value="pose">Pose</option>
+              <option value="prop">Prop</option>
+            </select>
+            <button class="btn-sec" id="dazSearchBtn" type="button">Search DAZ</button>
+          </div>
+          <div id="dazStatusText" class="muted" style="margin-top:8px;">Browse your configured DAZ library and stage items cleanly into your DAZ Studio Library for Diffeomorphic import.</div>
+          <div id="dazLibGrid" class="lib-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: AI ENGINE & MODELS ==================== -->
+    <section id="tabEngine" class="main-panel">
+      <div class="hero-banner">
+        <div>
+          <div class="hero-eyebrow">ComfyUI H3 + LoRAs + Local VLM</div>
+          <h1 class="hero-title">AI Engine, Chaining &amp; LoRA Stack</h1>
+          <p class="hero-desc">Configure your ComfyUI server, H3 diffusion UNET checkpoint, sampling budget, 5-frame momentum chaining, BFS identity binding, Power LoRA stack, and local LLM director.</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="kpi-chip">
+            <span class="kpi-val" id="engineGpuKpi">Checking...</span>
+            <span class="kpi-lbl">ComfyUI Hardware</span>
+          </div>
+          <div class="kpi-chip">
+            <span class="kpi-val" id="engineSaveStatus" style="color:#86efac;">Synced</span>
+            <span class="kpi-lbl">Config State</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- ComfyUI & Diffusion Model Card -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">ComfyUI Server &amp; Diffusion Model</h2>
+            <button class="btn-primary" id="saveEngineSettingsBtn" type="button" style="padding:7px 14px;font-size:12.5px;">Save Engine Config</button>
+          </div>
+          <div style="display:grid;gap:12px;">
+            <label class="field">
+              ComfyUI Server URL
+              <input type="text" id="comfyUrl" value="http://127.0.0.1:8188" />
+            </label>
+
+            <label class="field">
+              H3 Workflow Model (UNET)
+              <div style="display:flex;gap:8px;">
+                <select id="unetModel" style="flex:1;min-width:0;">
+                  <option value="minimax_h3_ref2va_pruned_int8_convrot.safetensors" selected>minimax_h3_ref2va_pruned_int8_convrot.safetensors</option>
+                </select>
+                <button class="btn-sec" id="refreshModelsBtn" type="button" title="Refresh H3 models from ComfyUI">&#8635; Refresh</button>
+              </div>
+            </label>
+
+            <div class="grid-3">
+              <label class="field">
+                Clip Length (sec)
+                <input type="number" id="clipSeconds" value="12" min="5" max="12.25" step="0.5" />
+              </label>
+              <label class="field">Project sampling<select id="engineSampling">
+                <option value="clean">Clean · 8 steps</option>
+                <option value="pi_h3_4step">pi-H3 1.5 · 4 steps</option>
+                <option value="ref2v_4step">Ref2V Turbo · 4 steps</option>
+              </select></label>
+              <label class="field">Megapixels<input type="number" value="0.44" disabled /></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Identity, Chaining & Sequence Mode Card -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Identity Lock &amp; Momentum Chaining</h2>
+          </div>
+          <div style="display:grid;gap:12px;">
+            <label class="field">
+              Multi-Image Switching Strategy
+              <select id="imageMode">
+                <option value="sections" selected>Section Transitions (Smooth + Cuts)</option>
+                <option value="every_clip">Cycle Picture Every Clip</option>
+                <option value="chain_only">Continuous Chain from 1st Picture</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Character Ref Fidelity (MiniMax R2V)
+              <select id="refImageSize">
+                <option value="match" selected>Match Video Area (Fast · 12GB VRAM Safe)</option>
+                <option value="max">Max 2048px Detail (Highest Identity · Slower)</option>
+              </select>
+            </label>
+
+            <div class="grid-2">
+              <label class="field">
+                Clip Chaining Overlap
+                <select id="chainFrames">
+                  <option value="5" selected>5-Frame Momentum (Flick Method)</option>
+                  <option value="1">1-Frame Last-Frame Chain</option>
+                </select>
+              </label>
+              <label class="field">
+                Primary picture weight (TARA only)
+                <input type="number" id="refBindingStrength" value="1.25" min="0.4" max="2.5" step="0.05" />
+                <small>Requires compatible native motion video. Photos, pinned frames and chained shots use native H3 references without this extra weight.</small>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="perfAccelCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Render safeguards</h2>
+            <span class="muted">Standard FP16 video VAE · Grid checks · Balanced memory use · No step caching or Sol acceleration</span>
+          </div>
+          <button class="btn-sec" id="refreshCapsBtn" type="button">&#8635; Detect ComfyUI capabilities</button>
+        </div>
+        <label class="field">RelayVSR chunk length (frames)
+          <input type="number" id="relayvsrChunkLen" value="16" min="8" max="32" step="4" />
+        </label>
+      </div>
+
+      <!-- ComfyUI Hardware Diagnostics & Flags -->
+      <div class="card" id="comfyDiagCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">ComfyUI Hardware Diagnostics &amp; Server Accelerators</h2>
+            <span class="muted" id="comfyDiagSummary">Inspecting ComfyUI server capabilities...</span>
+          </div>
+          <button class="btn-danger" id="freeComfyVramBtn" type="button">Free ComfyUI VRAM Now</button>
+        </div>
+        <div class="caps-grid" id="comfyCapsGrid"></div>
+        <div id="comfyFlagsAdvice"></div>
+      </div>
+
+      <!-- Power LoRA Stack -->
+      <div class="card" id="loraPanel">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Workflow LoRAs (ComfyUI Power LoRA Loader)</h2>
+            <span class="muted" id="loraCountText">Loading LoRAs...</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn-sec" id="refreshLorasBtn" type="button">Refresh LoRAs</button>
+            <button class="btn-primary" id="addLoraBtn" type="button" style="padding:7px 13px;font-size:12.5px;">+ Add LoRA</button>
+          </div>
+        </div>
+        <p class="muted" id="stepAdapterNote" hidden></p>
+        <div id="loraList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- AI Prompting Backend -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">AI Prompting &amp; Story Backend</h2>
+        </div>
+        <label class="field" style="max-width:520px;">
+          Prompting Mode (Character Lock &amp; Story Splits)
+          <select id="promptAiMode">
+            <option value="comfy_vlm" selected>ComfyUI Built-in Local VLM (Qwen3-VL)</option>
+            <option value="openai_vlm">OpenAI-compatible local AI</option>
+            <option value="off">Template Only (Off)</option>
+          </select>
+        </label>
+
+        <div id="llmPanel" style="display:none;margin-top:12px;padding:14px;border-radius:12px;background:#07141e;border:1px solid var(--border);">
+          <div style="display:grid;grid-template-columns:1.2fr 1fr 1.2fr auto auto;gap:10px;align-items:end;">
+            <label class="field">
+              Local AI Base URL
+              <input type="text" id="llmBaseUrl" value="http://127.0.0.1:1234/v1" />
+            </label>
+            <small>Optional API keys are configured on the server.</small>
+            <label class="field">
+              Model Name
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="llmModel" list="llmModelsList" placeholder="Click Test &amp; Load Models" style="flex:1;min-width:0;" />
+                <select id="llmModelSelect" style="max-width:150px;display:none;" title="Pick loaded model"></select>
+              </div>
+              <datalist id="llmModelsList"></datalist>
+            </label>
+            <button class="btn-sec" id="testLlmBtn" type="button">Test &amp; Load Models</button>
+            <button class="btn-primary" id="saveModelBtn" type="button" style="padding:8px 14px;font-size:12.5px;">Save Model Settings</button>
+          </div>
+          <div id="llmStatusText" class="muted" style="margin-top:8px;">Uses OpenAI-compatible /v1/chat/completions; falls back to ComfyUI VLM if unreachable.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CINEMA THEATER LIGHTBOX MODAL ==================== -->
+  <div id="galleryLightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-shell">
+      <div class="lightbox-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:200px;">
+          <button class="fav-btn" id="lightboxFavBtn" type="button" title="Toggle Favorite">&#9733;</button>
+          <h2 id="lightboxTitle" style="margin:0;font-size:18px;color:#fff;">Video Title</h2>
+          <button class="btn-sec" id="lightboxRenameBtn" type="button" style="padding:4px 9px;font-size:11px;">Rename</button>
+          <span class="badge" id="lightboxStatusBadge">completed</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-sec" id="lightboxToggleSheetBtn" type="button" style="display:none;">View Contact Sheet</button>
+          <button class="btn-sec" id="lightboxOpenProdBtn" type="button">Open in Production &rarr;</button>
+          <a class="btn-primary" id="lightboxDownloadFinalBtn" style="padding:8px 14px;font-size:12.5px;" download>Download Final</a>
+          <a class="btn-sec" id="lightboxDownloadRawBtn" style="display:none;" download>Raw 24fps</a>
+          <button class="mini-btn" id="lightboxCloseBtn" type="button" style="font-size:22px;padding:4px 9px;" title="Close (Esc)">&times;</button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button class="lightbox-nav-btn prev" id="lightboxPrevBtn" type="button" title="Previous video (&larr;)">&#8249;</button>
+        <video id="lightboxVideo" controls autoplay playsinline></video>
+        <img id="lightboxSheetImg" style="display:none;" alt="Contact sheet" />
+        <button class="lightbox-nav-btn next" id="lightboxNextBtn" type="button" title="Next video (&rarr;)">&#8250;</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:14px;">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;" id="lightboxMetaChips"></div>
+        <div class="muted" id="lightboxCreatedText"></div>
+      </div>
+      <div id="lightboxStoryText" class="muted" style="margin-top:8px;font-size:12.5px;color:#cbd5e1;"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="toast-stack"></div>
+</body>
+</html>

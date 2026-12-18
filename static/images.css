@@ -1,0 +1,88 @@
+.main-nav {min-width:0;overflow-x:auto;scrollbar-width:none}
+.main-nav .main-tab-btn {flex:none;white-space:nowrap}
+@media(min-width:1161px) and (max-width:1460px){
+  .main-nav {gap:clamp(5px,calc(7vw - 81px),18px)}
+  .main-nav .main-tab-btn {gap:5px;padding-inline:4px}
+  .brand-title {font-size:clamp(17px,1.4vw,20px)}
+  #blenderStatusPill {display:none}
+}
+#tabImages {max-width:1550px;margin:auto;padding-bottom:64px}
+.imHead,.imRow,.imHealth {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.imHead {justify-content:space-between}
+#tabImages .imRow>select {width:auto}
+.imHead h1 {font-size:27px;letter-spacing:-.7px;margin:0 0 5px}
+#tabImages p,.imHealth,#tabImages legend {font-size:13px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;margin:0}
+.imHealth {margin:16px 0 20px;padding:11px 15px;background:#0a2029;border-radius:10px;border:1px solid #15434b;justify-content:space-between}
+.imHealth summary,#tabImages a {color:var(--cyan);cursor:pointer;font-size:13px}
+#imMissing {display:grid;gap:5px;padding:10px 0;overflow-wrap:anywhere}
+.imGrid {display:grid;grid-template-columns:minmax(235px,.85fr) minmax(320px,1.65fr) minmax(280px,1fr);gap:16px}
+.imCard {display:flex;flex-direction:column;gap:14px;min-width:0;border-radius:16px;padding:clamp(16px,1.45vw,25px);background:var(--surface);border:1px solid var(--border)}
+.imCard h2 {margin:0;font-size:17px;font-weight:640;letter-spacing:-.25px}
+.imCard h2 span {color:var(--cyan);font:600 12px monospace;margin-right:6px}
+#tabImages label {display:block;font-size:13px;min-width:0}
+#tabImages :is(textarea,select,input:not([type=checkbox])) {min-width:0;max-width:100%;font-size:13px;line-height:1.5;padding:9px 11px;border-radius:9px;background:#061018;border:1px solid #264452;color:var(--text)}
+#tabImages label :is(textarea,select,input:not([type=checkbox])) {width:100%;margin-top:6px;display:block}
+.imRow>label {flex:1 1 90px}
+.imCard>.imRow>button {flex:auto}
+#tabImages :is(.btn-primary,.btn-sec) {padding:11px 14px;justify-content:center;font-size:13px}
+.imCanvas {background:#061018;position:relative;display:grid;place-items:center;min-height:170px;flex:1;border:1px dashed var(--border-strong);border-radius:12px;color:var(--muted);overflow:hidden;width:100%}
+.imCanvas span {font-size:14px;line-height:1.6;text-align:center;padding:10px}
+.imCanvas i {display:flex;margin:0 auto 12px;transform:scale(1.5);color:var(--cyan)}
+.imCanvas img {position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+#imStage {min-height:320px;background:radial-gradient(ellipse at center,#0b2633,#040b12);border-style:solid;border-color:#1c3340}
+#imStage:has(#imPreview[hidden]) {background:radial-gradient(ellipse at center,#03121dfc 6%,#061524b8 44%,#04111bea),url("/static/orbit.svg") center / 125% auto no-repeat,#06121c}
+#imDrop:hover {border-color:var(--cyan)}
+#imTakes {display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+#imTakes:empty {display:none}
+#imTakes button {flex:none;width:66px;height:74px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0}
+#imTakes button[aria-pressed=true] {border-color:var(--accent)}
+#imTakes img {width:100%;height:100%;object-fit:cover}
+#imStatus {max-height:85px;overflow:auto}
+.faceReview {border:1px solid var(--border-strong);border-radius:8px;padding:9px 12px}
+#tabImages [data-flag=drift],#stillCompare [data-flag=drift],.reviewing .stillLabel[data-flag=drift] {color:#ffb575;background:#422713;border-color:#93532a}
+#imKeep {display:grid;grid-template-columns:1fr 1fr;gap:10px;border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0}
+#imKeep input {accent-color:var(--accent);vertical-align:middle}
+.imIdentityTools,#imMaskTools {display:grid;gap:10px;background:#06121b;padding:13px;border:1px solid var(--border);border-radius:12px}
+.imIdentityTools input,#stillTools input,#imMaskDialog input {accent-color:var(--accent)}
+#tabImages #imColor {height:45px;padding:3px;cursor:pointer}
+#imMaskStatus,#imMaskDialog p {color:var(--muted);font-size:13px}
+#imMaskDialog {width:min(1350px,97vw);max-width:97vw;max-height:97dvh;overflow:auto;margin:auto;padding:18px;border:1px solid var(--border-strong);border-radius:16px;background:var(--surface);color:var(--text)}
+#imMaskDialog::backdrop {background:#000c}
+#imMaskDialog h2 {font-size:18px;margin:0}
+#imBrushes {margin-block:12px}
+#imBrushes label {font-size:13px}
+#imBrushes input {vertical-align:middle;max-width:130px}
+#imBrushes select {width:auto}
+#imBrushes [aria-pressed=true] {color:#061119;background:#52e3ce}
+#imMaskViewport {height:62dvh;background:#040b10;overflow:auto;margin:0 0 12px;border-radius:9px;scrollbar-gutter:stable}
+#imMaskSurface {position:relative;margin:auto}
+#imMaskSurface canvas {display:block;position:absolute;inset:0;width:100%;height:100%}
+#imMaskCanvas {opacity:.58;touch-action:none;cursor:crosshair}
+#imMaskDialog .btn-sec,#imMaskDialog .btn-primary {padding:9px 13px;font-size:13px}
+#imStrengthValue {float:right;color:var(--cyan)}
+#stillTools label {font-size:13px}
+#imBoard {margin-top:18px}
+#imReview>.imRow {align-items:end}
+#imReview>.imRow>label {flex:1 1 290px}
+#imProgress {margin:12px 0;color:var(--cyan)}
+#imShots {display:grid;gap:15px;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}
+#imShots article {background:#061018;padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0;height:auto}
+#imShots article img {width:100%;height:205px;object-fit:contain;background:#060d15;border-radius:8px}
+#imShots article p {flex:1}
+@media(min-width:981px) and (max-height:930px){
+  #tabImages {padding-top:15px}
+  .imCard {padding:16px;gap:10px}
+  #tabImages label textarea {max-height:76px}
+  .imHealth {margin:11px 0 14px;padding-block:8px}
+}
+@media(max-width:980px){
+  .imGrid {grid-template-columns:minmax(220px,.8fr) 1.2fr}
+  .imGrid>.imCard:last-child {grid-column:1/-1}
+}
+@media(max-width:640px){
+  .imGrid {display:flex;flex-direction:column}
+  #imDrop {min-height:240px}
+  #imStage {min-height:310px}
+  .imGrid>.imStage {order:1}
+  #tabImages .imRow {max-width:100%}
+}

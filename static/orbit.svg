@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -240 800 480" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#071b29" stop-opacity=".06"/>
+      <stop offset=".52" stop-color="#0086a6" stop-opacity=".1"/>
+      <stop offset=".698" stop-color="#00dfec" stop-opacity=".28"/>
+      <stop offset=".73" stop-color="#00b0d2" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#004a62" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/><stop offset=".12" stop-color="#49fff4"/>
+      <stop offset=".26" stop-color="#00d5db" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#00f3ee" stop-opacity="0"/>
+    </radialGradient>
+    <g id="node"><circle r="14" fill="url(#light)"/><circle r="2" fill="#dbffff"/></g>
+    <pattern id="stars" width="183" height="123" patternUnits="userSpaceOnUse">
+      <path d="M19 7h1M74 66h1M154 34h1M134 89h1M24 85h1M120 110h1" stroke="#6ef6ff" opacity=".55" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <path fill="url(#stars)" d="M-400-240h800v480h-800z"/>
+  <g transform="rotate(-19)">
+    <circle r="230" fill="url(#halo)"/>
+    <g stroke="#14e3d7">
+      <circle r="161" opacity=".75" stroke-width="1.4"/>
+      <circle r="165" stroke-width="5" opacity=".42" stroke-dasharray="1 4"/>
+      <circle r="178" opacity=".3"/>
+      <circle r="193" opacity=".4" stroke-dasharray=".8 7"/>
+      <g stroke-dasharray="1 3.5" stroke-linecap="round" opacity=".6">
+        <ellipse rx="12" ry="160"/>
+        <ellipse rx="36" ry="160"/>
+        <ellipse rx="60" ry="160"/>
+        <ellipse rx="83" ry="160"/>
+        <ellipse rx="104" ry="160"/>
+        <ellipse rx="122" ry="160"/>
+        <ellipse rx="136" ry="160"/>
+        <ellipse rx="146" ry="160"/>
+        <ellipse rx="154" ry="160"/>
+        <ellipse rx="158" ry="160"/>
+        <ellipse cy="-150" rx="55.7" ry="17.8"/>
+        <ellipse cy="-135" rx="85.9" ry="27.5"/>
+        <ellipse cy="-120" rx="105.8" ry="33.9"/>
+        <ellipse cy="-105" rx="120.7" ry="38.6"/>
+        <ellipse cy="-90" rx="132.3" ry="42.3"/>
+        <ellipse cy="-75" rx="141.3" ry="45.2"/>
+        <ellipse cy="-60" rx="148.3" ry="47.5"/>
+        <ellipse cy="-45" rx="153.5" ry="49.1"/>
+        <ellipse cy="-30" rx="157.2" ry="50.3"/>
+        <ellipse cy="-15" rx="159.3" ry="51.0"/>
+        <ellipse cy="0" rx="160.0" ry="51.2"/>
+        <ellipse cy="15" rx="159.3" ry="51.0"/>
+        <ellipse cy="30" rx="157.2" ry="50.3"/>
+        <ellipse cy="45" rx="153.5" ry="49.1"/>
+        <ellipse cy="60" rx="148.3" ry="47.5"/>
+        <ellipse cy="75" rx="141.3" ry="45.2"/>
+        <ellipse cy="90" rx="132.3" ry="42.3"/>
+        <ellipse cy="105" rx="120.7" ry="38.6"/>
+        <ellipse cy="120" rx="105.8" ry="33.9"/>
+        <ellipse cy="135" rx="85.9" ry="27.5"/>
+        <ellipse cy="150" rx="55.7" ry="17.8"/>
+      </g>
+      <g opacity=".4" stroke-width=".85">
+        <ellipse rx="295" ry="76"/>
+        <ellipse rx="340" ry="117" transform="rotate(36)"/>
+        <ellipse rx="232" ry="130" transform="rotate(-19)"/>
+        <ellipse rx="196" ry="100" transform="rotate(73)"/>
+      </g>
+    </g>
+    <use href="#node" transform="rotate(0) translate(-292.1 10.6)"/>
+    <use href="#node" transform="rotate(0) translate(-219.2 -50.9)"/>
+    <use href="#node" transform="rotate(0) translate(151.9 -65.1)"/>
+    <use href="#node" transform="rotate(0) translate(280.6 23.5)"/>
+    <use href="#node" transform="rotate(0) translate(-204.9 54.7)"/>
+    <use href="#node" transform="rotate(36) translate(291.4 60.3)"/>
+    <use href="#node" transform="rotate(36) translate(127.4 108.5)"/>
+    <use href="#node" transform="rotate(36) translate(-99.4 111.9)"/>
+    <use href="#node" transform="rotate(36) translate(-328.4 -30.3)"/>
+    <use href="#node" transform="rotate(36) translate(-240.4 -82.7)"/>
+    <use href="#node" transform="rotate(36) translate(-35.5 -116.4)"/>
+    <use href="#node" transform="rotate(-19) translate(129.7 107.8)"/>
+    <use href="#node" transform="rotate(-19) translate(-169.7 88.7)"/>
+    <use href="#node" transform="rotate(-19) translate(-44.3 -127.6)"/>
+    <use href="#node" transform="rotate(-19) translate(225.1 -31.4)"/>
+    <use href="#node" transform="rotate(73) translate(187.4 29.2)"/>
+    <use href="#node" transform="rotate(73) translate(50.7 96.6)"/>
+    <use href="#node" transform="rotate(73) translate(-162.5 -55.9)"/>
+  </g>
+</svg>

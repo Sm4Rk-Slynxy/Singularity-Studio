@@ -1,0 +1,338 @@
+{
+  "6": {
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader"
+  },
+  "9": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": [
+        "123",
+        0
+      ],
+      "denoise": 1,
+      "model": [
+        "127",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler"
+  },
+  "10": {
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "11": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "13": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "14": {
+    "inputs": {
+      "noise": [
+        "15",
+        0
+      ],
+      "guider": [
+        "16",
+        0
+      ],
+      "sampler": [
+        "17",
+        0
+      ],
+      "sigmas": [
+        "9",
+        0
+      ],
+      "latent_image": [
+        "104",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced"
+  },
+  "15": {
+    "inputs": {
+      "noise_seed": 42
+    },
+    "class_type": "RandomNoise"
+  },
+  "16": {
+    "inputs": {
+      "model": [
+        "127",
+        0
+      ],
+      "conditioning": [
+        "104",
+        0
+      ]
+    },
+    "class_type": "BasicGuider"
+  },
+  "17": {
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "class_type": "KSamplerSelect"
+  },
+  "23": {
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "24",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio"
+  },
+  "24": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader"
+  },
+  "91": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "10",
+        0
+      ],
+      "audio": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "CreateVideo"
+  },
+  "104": {
+    "inputs": {
+      "prompt": "A slow camera move over a mountain lake at dusk.",
+      "width": [
+        "115",
+        0
+      ],
+      "height": [
+        "115",
+        1
+      ],
+      "length": [
+        "107",
+        1
+      ],
+      "clip": [
+        "13",
+        0
+      ],
+      "vae": [
+        "11",
+        0
+      ],
+      "first_frame": [
+        "114",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo"
+  },
+  "107": {
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "111",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression"
+  },
+  "111": {
+    "inputs": {
+      "value": 12
+    },
+    "class_type": "PrimitiveFloat"
+  },
+  "114": {
+    "inputs": {
+      "image": "scene.png"
+    },
+    "class_type": "LoadImage"
+  },
+  "115": {
+    "inputs": {
+      "aspect_ratio": "9:16 (Portrait Widescreen)",
+      "megapixels": 0.44,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector"
+  },
+  "122": {
+    "inputs": {
+      "switch": [
+        "126",
+        0
+      ],
+      "on_false": [
+        "6",
+        0
+      ],
+      "on_true": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode"
+  },
+  "123": {
+    "inputs": {
+      "switch": [
+        "126",
+        0
+      ],
+      "on_false": [
+        "124",
+        0
+      ],
+      "on_true": [
+        "125",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode"
+  },
+  "124": {
+    "inputs": {
+      "value": 8
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "125": {
+    "inputs": {
+      "value": 8
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "126": {
+    "inputs": {
+      "value": false
+    },
+    "class_type": "PrimitiveBoolean"
+  },
+  "127": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "122",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)"
+  },
+  "128": {
+    "inputs": {
+      "video": [
+        "91",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents"
+  },
+  "129": {
+    "inputs": {
+      "image": [
+        "128",
+        0
+      ]
+    },
+    "class_type": "GetImageSize"
+  },
+  "130": {
+    "inputs": {
+      "expression": "a - 1",
+      "values.a": [
+        "129",
+        2
+      ]
+    },
+    "class_type": "ComfyMathExpression"
+  },
+  "131": {
+    "inputs": {
+      "batch_index": [
+        "130",
+        1
+      ],
+      "length": 1,
+      "image": [
+        "128",
+        0
+      ]
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "132": {
+    "inputs": {
+      "filename_prefix": "studio/lastframe",
+      "images": [
+        "131",
+        0
+      ]
+    },
+    "class_type": "SaveImage"
+  },
+  "133": {
+    "inputs": {
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "studio/clip",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": false,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "128",
+        0
+      ],
+      "audio": [
+        "128",
+        1
+      ]
+    },
+    "class_type": "VHS_VideoCombine"
+  }
+}

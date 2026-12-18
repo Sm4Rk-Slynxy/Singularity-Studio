@@ -1,0 +1,56 @@
+#tabVoice {max-width:1240px;margin:auto;padding-bottom:60px}
+#openSeparation {margin-top:12px}
+#stemStudio {border:1px solid var(--border);border-radius:15px;background:var(--surface);margin-bottom:20px;overflow:hidden}
+#stemStudio summary {cursor:pointer;padding:18px 22px;font-weight:600}
+#stemStudio summary small {margin-left:10px;font-weight:400}
+#stemStudio .voiceCard {border:0;border-top:1px solid var(--border);border-radius:0}
+#stemStudio article {display:grid;gap:12px;min-width:0;padding:16px;background:#061018;border-radius:12px}
+#sepResult .voiceGrid {margin-top:10px}
+#sepName {flex:1 1 180px}
+#tabVoice #sepStatus {color:var(--cyan)}
+#tabVoice #sepStatus[data-error=true] {color:#ffac88}
+#stemStudio .btn-sec {cursor:pointer}
+.voiceHead,.vRow,.vCheck,.takeTop {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.voiceHead {justify-content:space-between;margin:6px 0 24px}
+.voiceHead h1 {margin:0 0 5px;font-size:27px;letter-spacing:-.6px}
+#tabVoice p,#tabVoice small {color:var(--muted);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#tabVoice #voiceHealth {color:var(--cyan);border:1px solid var(--border-strong);padding:7px 13px;border-radius:24px}
+.voiceGrid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:start}
+.voiceCard,#vReference {display:grid;gap:15px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.voiceCard {padding:clamp(16px,2vw,28px);border-radius:17px;background:var(--surface);border:1px solid var(--border)}
+.voiceHead p,.voiceCard h2 {margin:0}
+.voiceCard h2 {font-size:17px;font-weight:650}
+.voiceCard hr {border:none;border-top:1px solid var(--border);margin:5px 0}
+.voiceModes {display:flex;background:#061018;border-radius:10px;padding:4px}
+.voiceModes button {background:transparent;border:1px solid transparent;flex:1;padding:10px;border-radius:7px;color:var(--muted);font-size:14px}
+#vActing:not([hidden]) {display:grid;gap:6px}
+#vActing .vRow {gap:7px}
+#vActing select {flex:1 1 116px;padding:10px;font-size:13px}
+#tabVoice #vExample {color:var(--text)}
+.voiceModes button:hover {color:var(--text)}
+.voiceModes [aria-pressed=true] {background:var(--accent-soft);border-color:#20645f;color:var(--cyan)}
+.vRow {align-items:flex-end}
+.voiceCard label {font-size:13px;min-width:0;color:var(--text)}
+.vRow>label {flex:1 1 140px}
+.voiceCard :is(textarea,select,input:not([type=checkbox])) {width:100%;margin-top:6px;min-width:0}
+.voiceCard textarea {resize:vertical;line-height:1.55;font-size:15px}
+.voiceCard :is(input[type=range],input[type=checkbox]) {accent-color:var(--accent)}
+.voiceCard audio {width:100%;height:38px}
+.voiceCard :is(.btn-sec,.btn-primary) {font-size:13px;justify-content:center;padding:11px 15px}
+.voiceCard small,.voiceCard output {font-weight:400}
+#vCount,#vLevel {float:right}
+#tabVoice #vTagHint:not([hidden]),#tabVoice #vCount.over {color:#ffca84}
+#vTagHint:not([hidden]) {display:block;margin-top:5px}
+#vGenerate {font-size:15px;padding:14px}
+#vTakes {display:grid;gap:10px;max-height:430px;overflow:auto}
+#vTakes:empty {display:none}
+.voiceTake {background:#06121b;border-radius:12px;border:1px solid var(--border);padding:13px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.voiceTake:has(input:checked) {border-color:#279c91}
+.takeTop label {display:flex;align-items:center;gap:7px;word-break:break-word}
+.takeTop a,.takeTop button {font-size:12px;color:var(--cyan)}
+.takeTop a {margin-left:auto}
+.voiceTake p {max-height:80px;overflow:auto}
+.voiceTake .vRow {align-items:center}
+.voiceTake .vRow input {max-width:90px;padding:5px}
+@media(max-width:1250px){.main-nav {gap:8px;overflow-x:auto;scrollbar-width:none}.main-tab-btn{white-space:nowrap;flex:none}}
+@media(max-width:840px){.voiceGrid {grid-template-columns:minmax(0,1fr)}}
